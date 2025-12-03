@@ -32,9 +32,17 @@ A secure, encrypted filesystem designed specifically for storing credentials and
 - Password strength assessment ✅
 - 16/16 security tests passing ✅
 
+**Phase 5**: ✅ Graphical User Interface (COMPLETE)
+- Modern dark-themed GUI with CustomTkinter ✅
+- Password list with search/filter ✅
+- Secret detail panel with copy-to-clipboard ✅
+- Password generator dialog with strength indicator ✅
+- Export/import dialogs ✅
+- Auto-lock after 5 minutes inactivity ✅
+
 **Future Enhancements**: 📋 (Optional)
+- System tray integration
 - Filesystem rekeying (change passphrase)
-- Auto-lock after timeout
 - Two-factor authentication
 - Browser extension integration
 
@@ -42,8 +50,13 @@ A secure, encrypted filesystem designed specifically for storing credentials and
 
 - **Encrypted Filesystem**: Purpose-built encrypted filesystem image format
 - **Strong Cryptography**: XSalsa20-Poly1305 authenticated encryption with Argon2id key derivation
+- **Modern GUI**: Beautiful dark-themed graphical interface with CustomTkinter
 - **Simple CLI**: Easy-to-use command-line interface
-- **OS Concepts**: Demonstrates inodes, block allocation, and encryption
+- **Password Generator**: Cryptographically strong password generation with entropy analysis
+- **Secure Deletion**: Multi-pass block overwriting for unrecoverable deletion
+- **Backup/Restore**: Encrypted export and import functionality
+- **Auto-Lock**: Automatic vault locking after inactivity
+- **OS Concepts**: Demonstrates inodes, block allocation, journaling, and encryption
 
 ## Project Structure
 
@@ -59,6 +72,10 @@ securepassfs/
 │   ├── image.py       # Image file management
 │   ├── operations.py  # File operations (CRUD)
 │   └── directory.py   # Directory management
+├── gui/               # Graphical user interface
+│   ├── main_window.py # Main application window
+│   ├── dialogs.py     # Dialog windows
+│   └── widgets.py     # Custom widgets
 ├── cli/               # Command-line interface
 │   └── main.py        # CLI entry point
 ├── tests/             # Test suite
@@ -66,36 +83,64 @@ securepassfs/
 │   ├── test_fs.py
 │   └── test_security.py
 └── utils/             # Utilities
-    ├── secure_memory.py
+    ├── security.py    # Password generator & secure deletion
     └── constants.py
 ```
 
 ## Installation
 
 ```bash
+# Clone repository
+git clone https://github.com/TUAHASHAIKH/SecurePassFS.git
+cd SecurePassFS
+
 # Create and activate virtual environment
 python3 -m venv venv
 source venv/bin/activate  # On Linux/Mac
 # venv\Scripts\activate  # On Windows
 
-# Install SecurePassFS
-pip install -e .
+# Install dependencies
+pip install -r requirements.txt
+
+# Linux only: Install tkinter for GUI
+sudo apt-get install python3-tk
 ```
 
 ## Quick Start
 
-```bash
-# Create a new encrypted filesystem image
-securepassfs init mypasswords.spfs --size 10M
+### GUI Mode (Recommended)
 
-# Add a new secret
-securepassfs add mypasswords.spfs --name "gmail" --username "user@gmail.com" --password "secret123"
+```bash
+# Activate virtual environment first
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate  # Windows
+
+# Launch GUI
+python3 gui.py
+```
+
+**Features:**
+- Create/open vaults with dialog windows
+- Search and filter secrets
+- Copy passwords to clipboard with one click
+- Generate strong passwords with visual strength indicator
+- Export/import encrypted backups
+- Auto-lock after 5 minutes of inactivity
+
+### CLI Mode
+
+```bash
+# Create a new encrypted vault
+python3 -m securepassfs.cli.main init myvault.spfs --size 10
+
+# Add a secret
+python3 -m securepassfs.cli.main add myvault.spfs
 
 # List all secrets
-securepassfs list mypasswords.spfs
+python3 -m securepassfs.cli.main list myvault.spfs
 
-# Retrieve a secret
-securepassfs get mypasswords.spfs --name "gmail"
+# Get a secret
+python3 -m securepassfs.cli.main get myvault.spfs github
 
 # Delete a secret
 securepassfs delete mypasswords.spfs --name "gmail"

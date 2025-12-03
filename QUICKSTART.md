@@ -1,14 +1,14 @@
 # SecurePassFS - Quick Start Guide
 
-**A secure, encrypted filesystem-based password manager with XSalsa20-Poly1305 encryption and Argon2id key derivation.**
+**A secure, encrypted filesystem-based password manager with XSalsa20-Poly1305 encryption, Argon2id key derivation, and a modern GUI.**
 
 ---
 
 ## Table of Contents
 
 1. [Installation](#installation)
-2. [Getting Started](#getting-started)
-3. [Command Reference](#command-reference)
+2. [GUI Application](#gui-application)
+3. [CLI Commands](#cli-commands)
 4. [Usage Examples](#usage-examples)
 5. [Architecture Overview](#architecture-overview)
 6. [Security Considerations](#security-considerations)
@@ -49,6 +49,163 @@ venv\Scripts\activate
 ### Step 3: Install Dependencies
 
 ```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Install Tkinter (Linux Only - For GUI)
+
+```bash
+sudo apt-get install python3-tk
+```
+
+**Note**: On Windows and macOS, tkinter is usually included with Python.
+
+---
+
+## GUI Application
+
+### Launching the GUI
+
+```bash
+# Make sure virtual environment is activated
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate  # Windows
+
+# Launch GUI
+python3 gui.py
+```
+
+### GUI Features Overview
+
+The SecurePassFS GUI provides a modern, dark-themed interface for managing your password vault:
+
+#### Main Window Components
+
+1. **Toolbar** (Top)
+   - **New Vault**: Create a new encrypted vault
+   - **Open Vault**: Open an existing vault
+   - **Lock**: Manually lock the current vault
+   - **+ Add Secret**: Add a new password entry
+   - **🔑 Generate**: Open password generator
+   - **Export/Import**: Backup and restore operations
+
+2. **Password List** (Left Panel)
+   - Scrollable list of all secrets
+   - Search bar for filtering
+   - Click to select, double-click to copy password
+
+3. **Detail Panel** (Right)
+   - View secret details
+   - Copy username/password/URL with one click
+   - Show/hide password toggle
+   - Edit, Delete, or Secure Delete buttons
+
+4. **Status Bar** (Bottom)
+   - Current vault status
+   - Vault filename
+
+#### Vault Operations
+
+**Creating a New Vault:**
+1. Click "New Vault" button
+2. Choose location and filename (.spfs extension)
+3. Set vault size (e.g., 10 MB)
+4. Enter and confirm passphrase (min 8 characters)
+5. Click "Create"
+
+**Opening a Vault:**
+1. Click "Open Vault" button
+2. Browse to vault file (.spfs)
+3. Enter passphrase
+4. Click "Open"
+
+**Locking a Vault:**
+- Click "Lock" button, or
+- Close the application, or
+- Wait 5 minutes (auto-lock)
+
+#### Managing Secrets
+
+**Adding a Secret:**
+1. Click "+ Add Secret"
+2. Fill in details:
+   - Name (required): e.g., "GitHub"
+   - Username (required): e.g., "user@example.com"
+   - Password (required): Enter manually or click "Generate"
+   - URL (optional): e.g., "https://github.com"
+   - Notes (optional): Additional information
+3. Click "Add"
+
+**Viewing a Secret:**
+1. Click on secret name in list
+2. Details appear in right panel
+3. Click "👁 Show" to reveal password
+4. Click "📋 Copy" buttons to copy fields
+
+**Editing a Secret:**
+1. Select secret in list
+2. Click "Edit" button
+3. Modify fields as needed
+4. Click "Update"
+
+**Deleting a Secret:**
+- **Standard Delete**: Click "Delete" → Confirm
+- **Secure Delete**: Click "Secure Delete" → Confirm (3-pass overwrite)
+
+**Quick Copy:**
+- Double-click any secret name to instantly copy password to clipboard
+
+#### Password Generator
+
+1. Click "🔑 Generate" button
+2. Adjust settings:
+   - **Length slider**: 8-64 characters
+   - **Character sets**: Lowercase, Uppercase, Digits, Special
+   - **Exclude ambiguous**: Remove 0, O, I, l, 1
+3. Click "Generate" to create new password
+4. View strength indicator (color-coded)
+5. Click "Copy & Close" to use password
+
+**Strength Levels:**
+- 🔴 Very Weak (< 40 bits)
+- 🟠 Weak (40-60 bits)
+- 🟡 Moderate (60-80 bits)
+- 🟢 Strong (80-100 bits)
+- 🟢 Very Strong (100+ bits)
+
+#### Backup & Restore
+
+**Export Vault:**
+1. Click "Export" button
+2. Choose save location (.json file)
+3. Enter export passphrase (can be different from vault passphrase)
+4. Click "Export"
+5. Store backup safely
+
+**Import Vault:**
+1. Click "Import" button
+2. Browse to backup file (.json)
+3. Enter export passphrase
+4. Check "Overwrite existing secrets" if desired
+5. Click "Import"
+
+#### Keyboard Shortcuts
+
+- `Ctrl+N`: New vault
+- `Ctrl+O`: Open vault
+- `Ctrl+L`: Lock vault
+- `Ctrl+Q`: Quit application
+
+#### Security Features
+
+- **Auto-Lock**: Vault automatically locks after 5 minutes of inactivity
+- **Clipboard Security**: Passwords copied to clipboard (manual clearing recommended)
+- **No Password Display**: Passwords hidden by default (must click Show)
+- **Secure Window**: No screenshots in password fields (depends on OS)
+
+---
+
+## CLI Commands
 # Install SecurePassFS in development mode
 pip install -e .
 

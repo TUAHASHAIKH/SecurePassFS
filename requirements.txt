@@ -8,6 +8,10 @@ click>=8.1.0              # Command-line interface
 pyperclip>=1.8.2          # Clipboard operations
 rich>=13.0.0              # Beautiful terminal output
 
+# GUI
+customtkinter>=5.2.0      # Modern GUI framework
+pillow>=10.0.0            # Image support for GUI
+
 # Testing
 pytest>=7.4.0
 pytest-cov>=4.1.0
