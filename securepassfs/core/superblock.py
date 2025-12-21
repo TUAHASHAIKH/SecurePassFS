@@ -35,7 +35,8 @@ class Superblock:
     - Last mount timestamp (8 bytes)
     - Mount count (4 bytes)
     - Encryption salt (32 bytes)
-    - Reserved (64 bytes for future use)
+    - Password verifier (64 bytes: encrypted verification data with nonce and MAC)
+    - Reserved (0 bytes for future use)
     """
     
     # Calculate actual struct size
@@ -53,6 +54,7 @@ class Superblock:
         block_bitmap_start: int = 0,
         journal_start: int = 0,
         encryption_salt: Optional[bytes] = None,
+        password_verifier: Optional[bytes] = None,
     ):
         self.magic = MAGIC_NUMBER
         self.version = VERSION
@@ -68,7 +70,7 @@ class Superblock:
         self.last_mount_time = 0
         self.mount_count = 0
         self.encryption_salt = encryption_salt or self._generate_salt()
-        self.reserved = b"\x00" * 64
+        self.password_verifier = password_verifier or b"\x00" * 64
     
     @staticmethod
     def _generate_salt() -> bytes:
@@ -94,7 +96,7 @@ class Superblock:
             self.last_mount_time,
             self.mount_count,
             self.encryption_salt,
-            self.reserved,
+            self.password_verifier,
         )
     
     @classmethod
@@ -120,7 +122,7 @@ class Superblock:
         sb.last_mount_time = unpacked[11]
         sb.mount_count = unpacked[12]
         sb.encryption_salt = unpacked[13]
-        sb.reserved = unpacked[14]
+        sb.password_verifier = unpacked[14]
         
         return sb
     

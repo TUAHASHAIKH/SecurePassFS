@@ -110,6 +110,15 @@ class FilesystemImage:
             passphrase, superblock.encryption_salt
         )
         
+        # Create password verifier
+        # Encrypt a known value to verify password on mount
+        crypto = CryptoManager(master_key)
+        verification_data = b"SECUREPASSFS_VALID"
+        nonce = CryptoManager.generate_nonce()
+        encrypted_verifier = crypto.encrypt_block(verification_data, nonce)
+        # Pad to 64 bytes for struct packing
+        superblock.password_verifier = encrypted_verifier.ljust(64, b"\x00")
+        
         # Create block bitmap
         block_bitmap = BlockBitmap(data_blocks_count, block_size)
         
@@ -186,6 +195,21 @@ class FilesystemImage:
             passphrase, self.superblock.encryption_salt
         )
         self.crypto = CryptoManager(master_key)
+        
+        # Verify password by decrypting the password verifier
+        if self.superblock.password_verifier != b"\x00" * 64:  # Check if verifier exists
+            try:
+                # Remove padding before decrypting
+                encrypted_data = self.superblock.password_verifier.rstrip(b"\x00")
+                decrypted = self.crypto.decrypt_block(encrypted_data)
+                if decrypted != b"SECUREPASSFS_VALID":
+                    raise ValueError("Incorrect passphrase")
+            except ValueError:
+                # Re-raise ValueError as-is
+                raise
+            except Exception as e:
+                # Decryption failed (likely wrong password)
+                raise ValueError("Incorrect passphrase") from e
         
         # Read block bitmap
         self.file_handle.seek(self.superblock.block_bitmap_start * self.superblock.block_size)
