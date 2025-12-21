@@ -2,50 +2,6 @@
 
 A secure, encrypted filesystem designed specifically for storing credentials and secrets with OS-level protections.
 
-## Project Status
-
-**Phase 1**: ✅ Core Infrastructure (COMPLETE)
-- Superblock, Inode, Block Bitmap
-- XSalsa20-Poly1305 encryption + Argon2id KDF
-- Filesystem image creation/mounting
-- CLI: `init`, `info` commands
-- 18/18 tests passing
-
-**Phase 2**: ✅ File Operations (COMPLETE)
-- Directory entry management ✅
-- Secret storage (add/get/list/delete) ✅
-- Enhanced CLI commands ✅
-- 20/20 operations tests passing ✅
-- **Bug fixed**: Block retrieval now correctly handles block 0
-
-**Phase 3**: ✅ Journaling & Recovery (COMPLETE)
-- Write-ahead logging with transaction support ✅
-- Journal entry serialization with CRC32 checksums ✅
-- Crash recovery via journal replay on mount ✅
-- Transaction commit/rollback/abort ✅
-- 16/16 journal tests passing ✅
-
-**Phase 4**: ✅ Advanced Security (COMPLETE)
-- Secure deletion with multi-pass block overwriting ✅
-- Cryptographic password generator with entropy calculation ✅
-- Encrypted export/import for secret backup ✅
-- Password strength assessment ✅
-- 16/16 security tests passing ✅
-
-**Phase 5**: ✅ Graphical User Interface (COMPLETE)
-- Modern dark-themed GUI with CustomTkinter ✅
-- Password list with search/filter ✅
-- Secret detail panel with copy-to-clipboard ✅
-- Password generator dialog with strength indicator ✅
-- Export/import dialogs ✅
-- Auto-lock after 5 minutes inactivity ✅
-
-**Future Enhancements**: 📋 (Optional)
-- System tray integration
-- Filesystem rekeying (change passphrase)
-- Two-factor authentication
-- Browser extension integration
-
 ## Features
 
 - **Encrypted Filesystem**: Purpose-built encrypted filesystem image format
