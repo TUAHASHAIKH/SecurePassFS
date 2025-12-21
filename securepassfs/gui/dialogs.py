@@ -379,7 +379,7 @@ class PasswordGeneratorDialog(ctk.CTkToplevel):
         
         # Configure dialog
         self.title("Password Generator")
-        self.geometry("500x400")
+        self.geometry("500x550")
         self.resizable(False, False)
         
         # Center on parent
